@@ -49,6 +49,7 @@ namespace HansoInputTool.Services
             _dbPath = dbPath;
             Open();
             EnsureTableExists();
+            PurgeOldAuditLogs();
         }
 
         // ────────────────────────────────────────────

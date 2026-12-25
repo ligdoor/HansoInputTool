@@ -10,6 +10,31 @@ namespace HansoInputTool.Services
 {
     public partial class DatabaseService
     {
+        /// <summary>登録・修正履歴を残す期間（月）</summary>
+        private const int AuditRetentionMonths = 3;
+
+        /// <summary>
+        /// 保存期間を過ぎた登録・修正履歴を削除する（DBを開くたびに実行）。
+        /// 対象は audit_log のみで、搬送・給油などの入力データには触れない。
+        /// </summary>
+        private void PurgeOldAuditLogs()
+        {
+            try
+            {
+                using var cmd = _connection.CreateCommand();
+                cmd.CommandText = "DELETE FROM audit_log WHERE event_at < datetime('now','localtime',$period);";
+                cmd.Parameters.AddWithValue("$period", $"-{AuditRetentionMonths} months");
+                int deleted = cmd.ExecuteNonQuery();
+                if (deleted > 0)
+                    Logger.Info($"{AuditRetentionMonths}か月より古い登録・修正履歴を{deleted}件削除しました");
+            }
+            catch (Exception ex)
+            {
+                // 削除に失敗してもアプリの起動は止めない
+                Logger.Warn(ex, "古い登録・修正履歴の削除に失敗しました");
+            }
+        }
+
         /// <summary>Returns the newest audit events across all months.</summary>
         public List<AuditEntry> GetAuditHistory(int limit = 2000)
         {

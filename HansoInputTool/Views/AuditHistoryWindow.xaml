@@ -1,7 +1,7 @@
 <Window x:Class="HansoInputTool.Views.AuditHistoryWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="登録・修正履歴" Height="620" Width="1050"
+        Title="登録・修正履歴（直近3か月）" Height="620" Width="1050"
         MinHeight="420" MinWidth="760" WindowStartupLocation="CenterOwner"
         Background="{StaticResource BgBrush}">
     <Grid Margin="16" Background="{StaticResource BgBrush}">

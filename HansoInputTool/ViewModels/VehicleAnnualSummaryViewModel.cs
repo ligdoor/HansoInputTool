@@ -90,6 +90,9 @@ namespace HansoInputTool.ViewModels
             set => SetProperty(ref _hasVehicles, value);
         }
 
+        public int VehicleCount => Vehicles.Count;
+        public int SelectedVehicleCount => Vehicles.Count(v => v.IsChecked);
+
         // ── ステータス ──
         private string _statusMessage = "フォルダを選択して「車両を読み込む」を押してください。";
         public string StatusMessage
@@ -129,6 +132,15 @@ namespace HansoInputTool.ViewModels
 
         public VehicleAnnualSummaryViewModel()
         {
+            // 車両の増減・チェック変更を、台数表示と出力ボタンに反映する
+            Vehicles.CollectionChanged += (_, e) =>
+            {
+                if (e.NewItems != null)
+                    foreach (VehicleEntryViewModel item in e.NewItems)
+                        item.PropertyChanged += (_, _) => NotifySelectionChanged();
+                NotifySelectionChanged();
+            };
+
             SelectFolderCommand = new RelayCommand(_ => SelectFolder());
             ScanVehiclesCommand = new RelayCommand(
                 _ => ScanVehicles(),
@@ -158,6 +170,14 @@ namespace HansoInputTool.ViewModels
             OnPropertyChanged(nameof(VehicleListMessage));
             StatusMessage = message;
             OnPropertyChanged(nameof(CanScanVehicles));
+            OnPropertyChanged(nameof(CanExecuteSummary));
+            CommandManager.InvalidateRequerySuggested();
+        }
+
+        private void NotifySelectionChanged()
+        {
+            OnPropertyChanged(nameof(VehicleCount));
+            OnPropertyChanged(nameof(SelectedVehicleCount));
             OnPropertyChanged(nameof(CanExecuteSummary));
             CommandManager.InvalidateRequerySuggested();
         }

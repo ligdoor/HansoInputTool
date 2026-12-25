@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ni="clr-namespace:HansoInputTool.Behaviors"
         xmlns:vm="clr-namespace:HansoInputTool.ViewModels"
+        xmlns:converters="clr-namespace:HansoInputTool.Converters"
         Title="年度集計"
         Width="900" Height="720"
         MinWidth="780" MinHeight="620"
@@ -14,6 +15,7 @@
     </Window.DataContext>
 
     <Window.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BoolToVis"/>
         <Style x:Key="SectionTitle" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
             <Setter Property="FontSize" Value="14"/>
